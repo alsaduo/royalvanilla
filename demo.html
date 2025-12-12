@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlsaDuo - Concept & Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+            colors: {
+              brand: { dark: '#1e0b5d', accent: '#fef08a', primary: '#4c1d95' }
+            },
+            animation: {
+              'blob': 'blob 7s infinite',
+              'fade-in': 'fadeIn 1s ease-out forwards',
+              'float': 'float 6s ease-in-out infinite'
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body { background-color: #0f0529; color: white; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center overflow-hidden relative selection:bg-brand-accent selection:text-brand-dark">
+    <!-- Animated Background -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-brand-primary rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 p-4 md:p-8 max-w-3xl w-full">
+        <div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-8 md:p-12 shadow-2xl text-center relative overflow-hidden group">
+            
+            <!-- Shine effect -->
+            <div class="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-12 group-hover:animate-[shimmer_1.5s_infinite]"></div>
+
+            <div class="inline-block mb-8 animate-fade-in" style="animation-delay: 0.1s">
+                <div class="flex items-center gap-2 bg-indigo-950/50 border border-brand-accent/30 px-4 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-brand-accent text-xs font-bold uppercase tracking-widest">Démonstration Live</span>
+                </div>
+            </div>
+
+            <h1 class="text-5xl md:text-8xl font-black mb-2 tracking-tighter animate-fade-in text-white" style="animation-delay: 0.2s">
+                ALSA<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-amber-500">DUO</span>
+            </h1>
+            
+            <p class="text-sm md:text-base font-bold text-indigo-300 uppercase tracking-[0.3em] mb-8 animate-fade-in" style="animation-delay: 0.3s">
+                Digital Creative Agency
+            </p>
+
+            <div class="w-32 h-1 bg-gradient-to-r from-transparent via-brand-accent to-transparent mx-auto mb-10 rounded-full opacity-50 animate-fade-in" style="animation-delay: 0.4s"></div>
+
+            <p class="text-lg md:text-xl text-indigo-100 mb-10 leading-relaxed font-medium animate-fade-in max-w-xl mx-auto" style="animation-delay: 0.5s">
+                Vous naviguez actuellement sur une <strong class="text-white">maquette haute-fidélité</strong> réalisée par l'équipe AlsaDuo.
+                <br/><br/>
+                Ce site, <em class="text-brand-accent">Royal Vanilla</em>, est un exemple concret de notre savoir-faire en design e-commerce immersif. Nous transformons des visions en expériences digitales d'exception.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center animate-fade-in mb-8" style="animation-delay: 0.6s">
+                <a href="index.html" class="w-full md:w-auto px-8 py-4 rounded-xl border border-white/20 hover:bg-white/10 hover:border-white/40 transition font-bold uppercase tracking-wide text-sm flex items-center justify-center gap-2 group/btn">
+                    <span>←</span> Retour à la démo
+                </a>
+                <a href="mailto:contact@alsaduo.com" class="w-full md:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-primary to-purple-600 hover:scale-105 transition font-black uppercase tracking-wide shadow-[0_0_30px_rgba(124,58,237,0.4)] text-sm flex items-center justify-center gap-2">
+                    Lancer votre projet <span>→</span>
+                </a>
+            </div>
+
+            <div class="mt-8 text-[10px] text-indigo-400/50 font-bold uppercase tracking-widest animate-fade-in" style="animation-delay: 0.7s">
+                © 2024 AlsaDuo • Tous droits réservés
+            </div>
+        </div>
+    </div>
+</body>
+</html>
